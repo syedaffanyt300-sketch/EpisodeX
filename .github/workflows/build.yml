@@ -15,10 +15,40 @@ jobs:
           channel: stable
       - name: Prepare Flutter project
         run: |
-          mv pubspec.yaml pubspec.custom.yaml
+          rm -f pubspec.yaml
           flutter create --platforms=android --project-name=episodex .
-          mv pubspec.custom.yaml pubspec.yaml
           cp main.dart lib/main.dart
+          cat << 'EOF' > pubspec.yaml
+          name: episodex
+          description: AMOLED YouTube series and episode tracker.
+          publish_to: "none"
+          version: 0.1.0+1
+
+          environment:
+            sdk: ">=3.3.0 <4.0.0"
+
+          dependencies:
+            flutter:
+              sdk: flutter
+            shared_preferences: ^2.3.2
+
+          dev_dependencies:
+            flutter_test:
+              sdk: flutter
+            flutter_launcher_icons: ^0.14.1
+
+          flutter_launcher_icons:
+            android: "launcher_icon"
+            ios: false
+            image_path: "episodex_icon_512.png"
+            adaptive_icon_background: "#000000"
+            adaptive_icon_foreground: "episodex_icon_512.png"
+
+          flutter:
+            uses-material-design: true
+            assets:
+              - episodex_icon_512.png
+          EOF
       - name: Get dependencies
         run: flutter pub get
       - name: Generate Android Launcher Icons
