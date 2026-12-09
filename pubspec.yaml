@@ -6,14 +6,25 @@ version: 0.1.0+1
 environment:
   sdk: ">=3.3.0 <4.0.0"
 
-dependencies:
-  flutter:
-    sdk: flutter
-  shared_preferences: ^2.3.2
+  dependencies:
+    flutter:
+        sdk: flutter
+          shared_preferences: ^2.3.2
 
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
+          dev_dependencies:
+            flutter_test:
+                sdk: flutter
+                  flutter_launcher_icons: ^0.14.1
 
-flutter:
-  uses-material-design: true
+                  flutter_launcher_icons:
+                    android: "launcher_icon"
+                      ios: false
+                        image_path: "episodex_icon_512.png"
+                          adaptive_icon_background: "#000000"
+                            adaptive_icon_foreground: "episodex_icon_512.png"
+
+                            flutter:
+                              uses-material-design: true
+                                assets:
+                                    - episodex_icon_512.png
+                                    
