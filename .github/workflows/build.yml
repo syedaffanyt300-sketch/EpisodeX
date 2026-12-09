@@ -15,9 +15,10 @@ jobs:
           channel: stable
       - name: Prepare Flutter project
         run: |
-          mkdir -p lib
-          cp main.dart lib/main.dart
+          mv pubspec.yaml pubspec.custom.yaml
           flutter create --platforms=android --project-name=episodex .
+          mv pubspec.custom.yaml pubspec.yaml
+          cp main.dart lib/main.dart
       - name: Get dependencies
         run: flutter pub get
       - name: Generate Android Launcher Icons
