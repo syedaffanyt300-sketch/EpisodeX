@@ -559,4 +559,33 @@ class _DashboardState extends State<Dashboard> {
             'Firebase sync — next build stage'),
         settingTile(Icons.info_outline, 'Version', '0.1.0 (Android APK)'),
       ]);
-  
+    Widget settingTile(IconData icon, String title, String subtitle,
+          {VoidCallback? onTap}) =>
+      InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: panel, borderRadius: BorderRadius.circular(16)),
+          child: Row(children: [
+            Icon(icon, color: accent),
+            const SizedBox(width: 13),
+            Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  Text(title,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 3),
+                  Text(subtitle,
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 11)),
+                ])),
+            if (onTap != null)
+              const Icon(Icons.chevron_right, color: Colors.white38),
+          ]),
+        ),
+      );
+}
