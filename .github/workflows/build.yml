@@ -16,7 +16,7 @@ jobs:
       - name: Prepare Flutter project
         run: |
           rm -f pubspec.yaml
-          flutter create --platforms=android --project-name=episodex .
+          flutter create --platforms=android --org=com.syedaffan --project-name=episodex .
           cp main.dart lib/main.dart
           cat << 'EOF' > pubspec.yaml
           name: episodex
@@ -51,11 +51,15 @@ jobs:
         run: flutter pub get
       - name: Generate Android Launcher Icons
         run: dart run flutter_launcher_icons
-      - name: Build APK
-        run: flutter build apk --release
+      - name: Build Debug & Signed Release APK
+        run: |
+          keytool -genkey -v -keystore android/app/release.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias episodex -storepass android123 -keypass android123 -dname "CN=EpisodeX, OU=Dev, O=SyedAffan, L=Delhi, S=DL, C=IN"
+          flutter build apk --release
+          apksigner=$(find $ANDROID_HOME/build-tools -name apksigner | sort -r | head -n 1)
+          $apksigner sign --ks android/app/release.jks --ks-pass pass:android123 --key-pass pass:android123 --out build/app/outputs/flutter-apk/EpisodeX-signed.apk build/app/outputs/flutter-apk/app-release.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: EpisodeX-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/EpisodeX-signed.apk
           
